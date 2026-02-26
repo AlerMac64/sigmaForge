@@ -1,0 +1,27 @@
+title: Linux Persistence via Crontab Modification
+id: ddc46ca0-52dc-44c9-a616-513effd71af1
+status: experimental
+description: Detects modifications to crontab entries, which attackers commonly abuse
+    for establishing persistence on Linux hosts.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: SigmaForge
+date: '2026-02-25'
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: /crontab
+        CommandLine|contains:
+          - -e
+          - -l
+          - -r
+    condition: selection
+falsepositives:
+  - System administrators managing scheduled tasks
+  - Automated configuration management tools (Ansible, Puppet)
+level: medium

@@ -1,0 +1,29 @@
+title: Remote Thread Injection via CreateRemoteThread
+id: 5be594ae-d265-42f5-b710-99ac54812f6c
+status: experimental
+description: Detects the use of CreateRemoteThread to inject code into a remote process,
+    a technique commonly used by malware and offensive tools for process injection.
+references:
+  - https://attack.mitre.org/techniques/T1055/003/
+author: SigmaForge
+date: '2026-02-25'
+tags:
+  - attack.defense_evasion
+  - attack.privilege_escalation
+  - attack.t1055.003
+logsource:
+    category: create_remote_thread
+    product: windows
+detection:
+    selection:
+        SourceImage|endswith:
+          - \powershell.exe
+          - \pwsh.exe
+          - \rundll32.exe
+          - \regsvr32.exe
+          - \mshta.exe
+    condition: selection
+falsepositives:
+  - Legitimate software using CreateRemoteThread for inter-process communication
+  - Security tools performing memory scanning
+level: critical

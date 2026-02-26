@@ -1,0 +1,25 @@
+title: Linux Reverse Shell via /dev/tcp
+id: d126af3c-54a6-41dc-98c3-1e98932e8d26
+status: experimental
+description: Detects attempts to spawn a reverse shell on a Linux host using the bash
+    /dev/tcp redirection technique.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: SigmaForge
+date: '2026-02-25'
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|contains:
+          - /dev/tcp/
+          - bash -i >& /dev/tcp
+          - 0>&1
+    condition: selection
+falsepositives:
+  - Legitimate network health-check scripts using /dev/tcp
+level: critical

@@ -1,0 +1,38 @@
+title: Suspicious Process Spawned by Office Application
+id: 88b9e715-baa7-4bb2-97d0-2eae046e5b5d
+status: experimental
+description: Detects potentially malicious child processes spawned by Microsoft Office
+    applications or Windows script hosts, commonly observed in macro-based malware
+    execution chains.
+references:
+  - https://attack.mitre.org/techniques/T1059/
+  - https://attack.mitre.org/techniques/T1204/002/
+author: SigmaForge
+date: '2026-02-25'
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith:
+          - \winword.exe
+          - \excel.exe
+          - \powerpnt.exe
+          - \mshta.exe
+          - \wscript.exe
+          - \cscript.exe
+        Image|endswith:
+          - \cmd.exe
+          - \powershell.exe
+          - \pwsh.exe
+          - \mshta.exe
+          - \certutil.exe
+          - \bitsadmin.exe
+    condition: selection
+falsepositives:
+  - Legitimate automation scripts launched from Office macros
+level: high
